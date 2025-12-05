@@ -157,6 +157,52 @@ python -m unittest discover tests
 pytest tests/
 ```
 
+## 🧨 Quebrando RSA (GNFS educativo)
+
+> Protótipo simplificado para estudo. Funciona apenas para módulos pequenos
+> (tipicamente 48–96 bits). Não é GNFS completo nem otimizado.
+
+Rodar um benchmark gerando e tentando fatorar uma chave pequena:
+
+```bash
+python break_rsa/cli_break.py gnfs-benchmark --bits 72 --verbose
+```
+
+Parâmetros úteis:
+- `--bits`: tamanho do módulo RSA a gerar (use valores pequenos; padrão 72)
+- `--degree`: grau do polinômio `x^d - n` (padrão 3)
+- `--factor-base`: limite superior da base de fatores (primos ≤ limite)
+- `--sieve-bound`: janela de busca ao redor de `n**(1/d)` para coletar relações
+- `--timeout`: tempo máximo em segundos para tentar coletar relações
+- `--verbose`: mostra cada relação suave encontrada
+
+Notas importantes:
+- Apenas biblioteca padrão; voltado para fins didáticos.
+- Pode falhar ou levar muito tempo para n > ~96 bits.
+- O fluxo cobre seleção de polinômio simples, peneira curta, dependência mod 2
+  e tentativa de extração de fatores via gcd.
+
+## 🧨 Quebrando RSA com Sage (GNFS completo do SageMath)
+
+> Requer SageMath instalado (`sage` no PATH) ou execução dentro do ambiente do Sage.
+
+Rodar benchmarks em vários tamanhos (32, 64, 128, 256, 512 bits):
+
+```bash
+sage --python break_rsa/cli_break.py gnfs-sage-benchmark --bits-list 32,64,128,256 --timeout 120 --verbose --save-json resultados.json
+```
+
+Parâmetros:
+- `--bits-list`: lista de tamanhos em bits (padrão: 32,64,128,256,512)
+- `--timeout`: timeout por fatoração em segundos (None = sem limite, default None)
+- `--sage-binary`: caminho do binário do Sage (padrão: `sage`)
+- `--save-json`: caminho para salvar os resultados em JSON
+- `--verbose`: mostra fatores encontrados
+
+Notas:
+- O Sage usa métodos completos (inclui GNFS) adequados para 128–512 bits em tempo razoável em hardware modesto; acima disso o tempo cresce rapidamente.
+- Se o Sage não estiver instalado, o comando falhará com mensagem indicando a ausência do binário.
+
 ## 📚 Módulos
 
 ### `math_utils.py`

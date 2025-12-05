@@ -1,0 +1,82 @@
+[
+  {
+    "bits_target": 32,
+    "n_bits": 32,
+    "n": "2540140853",
+    "factors": [
+      [
+        "46997",
+        1
+      ],
+      [
+        "54049",
+        1
+      ]
+    ],
+    "success": true,
+    "gen_time_s": 0.0002616660058265552,
+    "factor_time_s": 0.008499250005115755,
+    "method": "sage_runtime",
+    "message": "Fatoração via API Sage (runtime)."
+  },
+  {
+    "bits_target": 64,
+    "n_bits": 63,
+    "n": "6880521619393979351",
+    "factors": [
+      [
+        "2276224933",
+        1
+      ],
+      [
+        "3022777547",
+        1
+      ]
+    ],
+    "success": true,
+    "gen_time_s": 0.00038866700197104365,
+    "factor_time_s": 0.000720124997314997,
+    "method": "sage_runtime",
+    "message": "Fatoração via API Sage (runtime)."
+  },
+  {
+    "bits_target": 128,
+    "n_bits": 127,
+    "n": "139336277075419293375931150060461910709",
+    "factors": [
+      [
+        "9612040330616786323",
+        1
+      ],
+      [
+        "14496014611132863383",
+        1
+      ]
+    ],
+    "success": true,
+    "gen_time_s": 0.0011176670086570084,
+    "factor_time_s": 0.026432999991811812,
+    "method": "sage_runtime",
+    "message": "Fatoração via API Sage (runtime)."
+  },
+  {
+    "bits_target": 256,
+    "n_bits": 256,
+    "n": "85605975003690423619449663641757598968873937059917794809020080592226008099831",
+    "factors": [
+      [
+        "252058674541198992327459151590257815879",
+        1
+      ],
+      [
+        "339627172758532166028565912946976065489",
+        1
+      ]
+    ],
+    "success": true,
+    "gen_time_s": 0.002626624991535209,
+    "factor_time_s": 141.60312724999676,
+    "method": "sage_runtime",
+    "message": "Fatoração via API Sage (runtime)."
+  }
+]
